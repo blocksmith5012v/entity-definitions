@@ -17,3 +17,11 @@ errorRate:
     from: GcpCloudFunctionSample
   unit: PERCENTAGE
   title: Error rate
+latency:
+  query:
+    eventId: entityGuid
+    select: (average(`function.ExecutionTimeNanos`)) / 1000000000
+    from: GcpCloudFunctionSample
+  unit: SECONDS
+  title: Latency
+
