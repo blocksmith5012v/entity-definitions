@@ -26,4 +26,3 @@ relationships:
       target:
         extractGuid:
           attribute: entity.guid
-
