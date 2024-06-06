@@ -16,7 +16,7 @@ relationships:
           attribute: entity.guid
       target:
         lookupGuid:
-          candidateCategory: MEMCACHED
+          candidateCategory: MEMCACHEDCLUSTER
           fields:
             - field: endpoint
               attribute: net.peer.name
