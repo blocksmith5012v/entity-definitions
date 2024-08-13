@@ -3,14 +3,14 @@ lookups:
   - entityTypes:
       - domain: INFRA
         type: AWSLAMBDAFUNCTION
-      - domain: INFRA
-        type: AWSLAMBDAFUNCTIONALIAS
     tags:
       matchingMode: ALL
       predicates:
-        - tagKeys: ["aws.arn","aws.functionArn","aws.lambda.functionArn","aws.Arn"]
+        - tagKeys: ["aws.functionArn","aws.lambda.functionArn"]
           field: awsLambdaArn
     onMatch:
       onMultipleMatches: RELATE_ALL
     onMiss:
-      action: NO_OP
+      action: CREATE_UNINSTRUMENTED
+      uninstrumented:
+        type: AWSLAMBDAFUNCTION
