@@ -3,7 +3,15 @@ version:
     key: Version
   title: Version
   unit: STRING
+cpuUsage:
+  goldenMetric: cpuUsage
+  title: CpuUsage
+  unit: PERCENTAGE
 memoryUsage:
   goldenMetric: memoryUsage
   title: MemoryUsage
-  unit: BYTES # assuming
+  unit: PERCENTAGE
+storageUsage:
+  goldenMetric: storageUsage
+  title: StorageUsage
+  unit: PERCENTAGE
