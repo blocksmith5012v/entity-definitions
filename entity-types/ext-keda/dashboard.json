@@ -123,7 +123,7 @@
                     [
                       {
                         "accountId": 0,
-                        "query": "FROM Metric SELECT latest(keda_scaler_active) WHERE keda_scaler_active = 1 AND job = '{{tags.job}}' FACET scaledObject, exported_namespace, type, scaler TIMESERIES"
+                        "query": "FROM Metric SELECT latest(keda_scaler_active) WHERE keda_scaler_active = 1.0 FACET scaledObject, exported_namespace, type, scaler TIMESERIES"
                       }
                     ],
                   "yAxisLeft": { "zero": true }
@@ -155,7 +155,7 @@
                     [
                       {
                         "accountId": 0,
-                        "query": "FROM Metric SELECT percentile(keda_internal_metricsservice_grpc_server_handling_seconds, 99, 95, 50) FACET grpc_service, grpc_method TIMESERIES"
+                        "query": "FROM Metric SELECT histogrampercentile(keda_internal_metricsservice_grpc_server_handling_seconds_bucket, 99, 95, 50) FACET grpc_service, grpc_method TIMESERIES"
                       }
                     ],
                   "yAxisLeft": { "zero": true }
