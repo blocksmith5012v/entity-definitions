@@ -59,8 +59,26 @@
                 }
             },
             {
+              "title": "Ingress classes",
+              "layout": { "column": 1, "row": 4, "width": 6, "height": 3 },
+              "visualization": { "id": "viz.pie" },
+              "rawConfiguration":
+                {
+                  "facet": { "showOtherSeries": true },
+                  "legend": { "enabled": true },
+                  "nrqlQueries":
+                    [
+                      {
+                        "accountId": 0,
+                        "query": "FROM Metric SELECT count(nginx_ingress_controller_requests)"
+                      }
+                    ],
+                  "platformOptions": { "ignoreTimeRange": false }
+                }
+            },
+            {
               "title": "Ratio of requests by status",
-              "layout": { "column": 1, "row": 4, "width": 4, "height": 3 },
+              "layout": { "column": 7, "row": 4, "width": 3, "height": 3 },
               "visualization": { "id": "viz.pie" },
               "rawConfiguration":
                 {
@@ -77,27 +95,8 @@
                 }
             },
             {
-              "title": "Average process connections",
-              "layout": { "column": 5, "row": 4, "width": 4, "height": 3 },
-              "visualization": { "id": "viz.line" },
-              "rawConfiguration":
-                {
-                  "facet": { "showOtherSeries": false },
-                  "legend": { "enabled": true },
-                  "nrqlQueries":
-                    [
-                      {
-                        "accountId": 0,
-                        "query": "FROM Metric SELECT average(nginx_ingress_controller_nginx_process_connections_total) AS 'Average process connections' TIMESERIES"
-                      }
-                    ],
-                  "platformOptions": { "ignoreTimeRange": false },
-                  "yAxisLeft": { "zero": true }
-                }
-            },
-            {
               "title": "Requests per second by status",
-              "layout": { "column": 9, "row": 4, "width": 4, "height": 3 },
+              "layout": { "column": 10, "row": 4, "width": 3, "height": 3 },
               "visualization": { "id": "viz.line" },
               "rawConfiguration":
                 {
@@ -115,26 +114,8 @@
                 }
             },
             {
-              "title": "Ingress classes",
-              "layout": { "column": 1, "row": 2, "width": 6, "height": 3 },
-              "visualization": { "id": "viz.pie" },
-              "rawConfiguration":
-                {
-                  "facet": { "showOtherSeries": true },
-                  "legend": { "enabled": true },
-                  "nrqlQueries":
-                    [
-                      {
-                        "accountId": 0,
-                        "query": "FROM Metric SELECT count(nginx_ingress_controller_requests)"
-                      }
-                    ],
-                  "platformOptions": { "ignoreTimeRange": false }
-                }
-            },
-            {
-              "title": "Upstream service latency by ingress definition",
-              "layout": { "column": 7, "row": 2, "width": 6, "height": 3 },
+              "title": "Average process connections",
+              "layout": { "column": 1, "row": 7, "width": 4, "height": 3 },
               "visualization": { "id": "viz.line" },
               "rawConfiguration":
                 {
@@ -144,104 +125,16 @@
                     [
                       {
                         "accountId": 0,
-                        "query": "SELECT rate(sum(nginx_ingress_controller_ingress_upstream_latency_seconds_sum), 1 SECONDS) FROM Metric TIMESERIES 60000 SLIDE BY 10000"
+                        "query": "FROM Metric SELECT average(nginx_ingress_controller_nginx_process_connections_total) AS 'Average process connections' TIMESERIES"
                       }
                     ],
                   "platformOptions": { "ignoreTimeRange": false },
                   "yAxisLeft": { "zero": true }
                 }
             },
-            {
-              "title": "",
-              "layout": { "column": 1, "row": 5, "width": 12, "height": 1 },
-              "visualization": { "id": "viz.markdown" },
-              "rawConfiguration": { "text": "# Requests Stats" }
-            },
-            {
-              "title": "Request Size Buckets",
-              "layout": { "column": 1, "row": 6, "width": 6, "height": 3 },
-              "visualization": { "id": "viz.line" },
-              "rawConfiguration":
-                {
-                  "facet": { "showOtherSeries": false },
-                  "legend": { "enabled": true },
-                  "nrqlQueries":
-                    [
-                      {
-                        "accountId": 0,
-                        "query": "SELECT bucketPercentile(nginx_ingress_controller_request_size_bucket, 50, 75, 90) As 'Request size' FROM Metric TIMESERIES"
-                      }
-                    ],
-                  "platformOptions": { "ignoreTimeRange": false },
-                  "yAxisLeft": { "zero": true }
-                }
-            },
-            {
-              "title": "Request duration seconds ",
-              "layout": { "column": 7, "row": 6, "width": 6, "height": 3 },
-              "visualization": { "id": "viz.line" },
-              "rawConfiguration":
-                {
-                  "facet": { "showOtherSeries": false },
-                  "legend": { "enabled": true },
-                  "nrqlQueries":
-                    [
-                      {
-                        "accountId": 0,
-                        "query": "SELECT bucketPercentile(nginx_ingress_controller_request_duration_seconds_bucket, 50, 75, 90) As 'Request duration' FROM Metric TIMESERIES"
-                      }
-                    ],
-                  "platformOptions": { "ignoreTimeRange": false },
-                  "yAxisLeft": { "zero": true }
-                }
-            },
-            {
-              "title": "",
-              "layout": { "column": 1, "row": 9, "width": 12, "height": 1 },
-              "visualization": { "id": "viz.markdown" },
-              "rawConfiguration": { "text": "# Response Stats" }
-            },
-            {
-              "title": "Response Size Buckets",
-              "layout": { "column": 1, "row": 10, "width": 6, "height": 3 },
-              "visualization": { "id": "viz.line" },
-              "rawConfiguration":
-                {
-                  "facet": { "showOtherSeries": false },
-                  "legend": { "enabled": true },
-                  "nrqlQueries":
-                    [
-                      {
-                        "accountId": 0,
-                        "query": "SELECT bucketPercentile(nginx_ingress_controller_response_size_bucket, 50, 75, 90) As 'Response size' FROM Metric TIMESERIES"
-                      }
-                    ],
-                  "platformOptions": { "ignoreTimeRange": false },
-                  "yAxisLeft": { "zero": true }
-                }
-            },
-            {
-              "title": "Response duration seconds",
-              "layout": { "column": 7, "row": 10, "width": 6, "height": 3 },
-              "visualization": { "id": "viz.line" },
-              "rawConfiguration":
-                {
-                  "facet": { "showOtherSeries": false },
-                  "legend": { "enabled": true },
-                  "nrqlQueries":
-                    [
-                      {
-                          "accountId": 0,
-                          "query": "SELECT bucketPercentile(nginx_ingress_controller_response_duration_seconds_bucket, 50, 75, 90) As 'Response duration' FROM Metric TIMESERIES"
-                      }
-                    ],
-                  "platformOptions": { "ignoreTimeRange": false },
-                  "yAxisLeft": { "zero": true }
-                }
-            },
-            {
+             {
               "title": "CPU Second Rate by Pod",
-              "layout": { "column": 1, "row": 7, "width": 6, "height": 3 },
+              "layout": { "column": 5, "row": 7, "width": 4, "height": 3 },
               "visualization": { "id": "viz.line" },
               "rawConfiguration":
                 {
@@ -260,7 +153,7 @@
             },
             {
               "title": "Process Memory Bytes by Pod",
-              "layout": { "column": 7, "row": 7, "width": 6, "height": 3 },
+              "layout": { "column": 9, "row": 7, "width": 4, "height": 3 },
               "visualization": { "id": "viz.line" },
               "rawConfiguration":
                 {
@@ -275,6 +168,94 @@
                     ],
                   "platformOptions": { "ignoreTimeRange": false },
                   "units": { "unit": "BYTES" },
+                  "yAxisLeft": { "zero": true }
+                }
+            },
+            {
+              "title": "",
+              "layout": { "column": 1, "row": 10, "width": 12, "height": 1 },
+              "visualization": { "id": "viz.markdown" },
+              "rawConfiguration": { "text": "# Requests Stats" }
+            },
+            {
+              "title": "Request Size Buckets",
+              "layout": { "column": 1, "row": 11, "width": 6, "height": 3 },
+              "visualization": { "id": "viz.line" },
+              "rawConfiguration":
+                {
+                  "facet": { "showOtherSeries": false },
+                  "legend": { "enabled": true },
+                  "nrqlQueries":
+                    [
+                      {
+                        "accountId": 0,
+                        "query": "SELECT bucketPercentile(nginx_ingress_controller_request_size_bucket, 50, 75, 90) As 'Request size' FROM Metric TIMESERIES"
+                      }
+                    ],
+                  "platformOptions": { "ignoreTimeRange": false },
+                  "yAxisLeft": { "zero": true }
+                }
+            },
+            {
+              "title": "Request duration seconds ",
+              "layout": { "column": 7, "row": 11, "width": 6, "height": 3 },
+              "visualization": { "id": "viz.line" },
+              "rawConfiguration":
+                {
+                  "facet": { "showOtherSeries": false },
+                  "legend": { "enabled": true },
+                  "nrqlQueries":
+                    [
+                      {
+                        "accountId": 0,
+                        "query": "SELECT bucketPercentile(nginx_ingress_controller_request_duration_seconds_bucket, 50, 75, 90) As 'Request duration' FROM Metric TIMESERIES"
+                      }
+                    ],
+                  "platformOptions": { "ignoreTimeRange": false },
+                  "yAxisLeft": { "zero": true }
+                }
+            },
+            {
+              "title": "",
+              "layout": { "column": 1, "row": 14, "width": 12, "height": 1 },
+              "visualization": { "id": "viz.markdown" },
+              "rawConfiguration": { "text": "# Response Stats" }
+            },
+            {
+              "title": "Response Size Buckets",
+              "layout": { "column": 1, "row": 15, "width": 6, "height": 3 },
+              "visualization": { "id": "viz.line" },
+              "rawConfiguration":
+                {
+                  "facet": { "showOtherSeries": false },
+                  "legend": { "enabled": true },
+                  "nrqlQueries":
+                    [
+                      {
+                        "accountId": 0,
+                        "query": "SELECT bucketPercentile(nginx_ingress_controller_response_size_bucket, 50, 75, 90) As 'Response size' FROM Metric TIMESERIES"
+                      }
+                    ],
+                  "platformOptions": { "ignoreTimeRange": false },
+                  "yAxisLeft": { "zero": true }
+                }
+            },
+            {
+              "title": "Response duration seconds",
+              "layout": { "column": 7, "row": 15, "width": 6, "height": 3 },
+              "visualization": { "id": "viz.line" },
+              "rawConfiguration":
+                {
+                  "facet": { "showOtherSeries": false },
+                  "legend": { "enabled": true },
+                  "nrqlQueries":
+                    [
+                      {
+                          "accountId": 0,
+                          "query": "SELECT bucketPercentile(nginx_ingress_controller_response_duration_seconds_bucket, 50, 75, 90) As 'Response duration' FROM Metric TIMESERIES"
+                      }
+                    ],
+                  "platformOptions": { "ignoreTimeRange": false },
                   "yAxisLeft": { "zero": true }
                 }
             }
